@@ -1,3 +1,5 @@
+/.VSCodeCounter
+/storage/*.sqlite
 *~
 .idea
 .htaccess

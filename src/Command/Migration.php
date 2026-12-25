@@ -132,7 +132,7 @@ END;
 
     private function install(array $files): void
     {
-        if (DB::select('SHOW TABLES') !== []) {
+        if (DB::tableExists('config') || DB::tableExists('announcement') || DB::tableExists('user')) {
             $this->stop('Database is not empty, do not use "new" as version.', self::EXIT_USAGE);
         }
 
@@ -268,7 +268,7 @@ END;
 
         if ($direction === 'new') {
             echo 'No db_version was written. Statements of ' . $name
-                . ' that ran before the failure stay in the database (MySQL/MariaDB cannot roll back DDL).' . PHP_EOL
+                . ' that ran before the failure may stay in the database because DDL is not always transactional.' . PHP_EOL
                 . 'Drop and recreate the database empty, then run "php xcat Migration new" again.' . PHP_EOL;
 
             return;
@@ -278,7 +278,7 @@ END;
 
         echo 'db_version is ' . $current . ': every migration up to it has completed. '
             . $skipped . ' later migration(s) were not run.' . PHP_EOL
-            . 'Running the command again starts ' . $name . ' again from its first statement. Statements of it that ran before the failure stay in the database (MySQL/MariaDB cannot roll back DDL); if the re-run fails on them (for example a table that already exists), restore the database backup taken before the upgrade and upgrade again.' . PHP_EOL
+            . 'Running the command again starts ' . $name . ' again from its first statement. Statements of it that ran before the failure may stay in the database because DDL is not always transactional; if the re-run fails on them (for example a table that already exists), restore the database backup taken before the upgrade and upgrade again.' . PHP_EOL
             . 'Fix the cause, then ' . $again . '.' . PHP_EOL;
     }
 

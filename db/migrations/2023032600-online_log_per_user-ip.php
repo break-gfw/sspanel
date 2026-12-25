@@ -9,7 +9,7 @@ return new class() implements MigrationInterface {
     public function up(): int
     {
         $pdo = DB::getPdo();
-        $pdo->exec('
+        DB::executeMigrationSql('
             CREATE TABLE IF NOT EXISTS online_log (
                 id INT UNSIGNED NOT NULL AUTO_INCREMENT,
                 user_id INT UNSIGNED NOT NULL,
@@ -23,7 +23,7 @@ return new class() implements MigrationInterface {
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
         ');
 
-        $pdo->exec('DROP TABLE IF EXISTS alive_ip');
+        DB::executeMigrationSql('DROP TABLE IF EXISTS alive_ip');
 
         return 2023032600;
     }
@@ -31,7 +31,7 @@ return new class() implements MigrationInterface {
     public function down(): int
     {
         $pdo = DB::getPdo();
-        $pdo->exec('
+        DB::executeMigrationSql('
             CREATE TABLE IF NOT EXISTS alive_ip (
                 id BIGINT(20) NOT NULL AUTO_INCREMENT,
                 nodeid INT(11) DEFAULT NULL,
@@ -42,7 +42,7 @@ return new class() implements MigrationInterface {
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
         ');
 
-        $pdo->exec('DROP TABLE IF EXISTS online_log');
+        DB::executeMigrationSql('DROP TABLE IF EXISTS online_log');
 
         return 2023031701;
     }

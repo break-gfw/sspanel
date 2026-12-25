@@ -8,7 +8,7 @@ use App\Services\DB;
 return new class() implements MigrationInterface {
     public function up(): int
     {
-        DB::getPdo()->exec("
+        DB::executeMigrationSql("
         ALTER TABLE user ADD COLUMN IF NOT EXISTS `locale` varchar(16) NOT NULL DEFAULT 'zh-TW' COMMENT '显示语言';
         ALTER TABLE user MODIFY COLUMN `user_name` varchar(255) NOT NULL DEFAULT '' COMMENT '用户名';
         ALTER TABLE user MODIFY COLUMN `email` varchar(255) NOT NULL COMMENT 'Email';
@@ -57,7 +57,7 @@ return new class() implements MigrationInterface {
 
     public function down(): int
     {
-        DB::getPdo()->exec('ALTER TABLE user DROP COLUMN IF EXISTS `locale`;');
+        DB::executeMigrationSql('ALTER TABLE user DROP COLUMN IF EXISTS `locale`;');
 
         return 2023053000;
     }

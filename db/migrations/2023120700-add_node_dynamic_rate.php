@@ -8,7 +8,7 @@ use App\Services\DB;
 return new class() implements MigrationInterface {
     public function up(): int
     {
-        DB::getPdo()->exec("
+        DB::executeMigrationSql("
             ALTER TABLE node ADD COLUMN IF NOT EXISTS `dynamic_rate_type` tinyint(1) unsigned NOT NULL DEFAULT 0 COMMENT '动态流量倍率计算方式';
         ");
 
@@ -17,7 +17,7 @@ return new class() implements MigrationInterface {
 
     public function down(): int
     {
-        DB::getPdo()->exec('
+        DB::executeMigrationSql('
             ALTER TABLE node DROP COLUMN IF EXISTS `dynamic_rate_type`;
         ');
 

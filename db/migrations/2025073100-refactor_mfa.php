@@ -10,7 +10,7 @@ use App\Services\DB;
 return new class() implements MigrationInterface {
     public function up(): int
     {
-        DB::getPdo()->exec("
+        DB::executeMigrationSql("
             CREATE TABLE `mfa_devices` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `userid` int(11) unsigned NOT NULL COMMENT '用户ID',
@@ -40,14 +40,14 @@ return new class() implements MigrationInterface {
             $MFADevice->save();
         }
 
-        DB::getPdo()->exec('ALTER TABLE `user` DROP COLUMN `ga_enable`, DROP COLUMN `ga_token`;');
+        DB::executeMigrationSql('ALTER TABLE `user` DROP COLUMN `ga_enable`, DROP COLUMN `ga_token`;');
 
         return 2025073100;
     }
 
     public function down(): int
     {
-        DB::getPdo()->exec('
+        DB::executeMigrationSql('
             DROP TABLE IF EXISTS `mfa_devices`;
         ');
 

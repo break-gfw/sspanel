@@ -8,7 +8,7 @@ use App\Services\DB;
 return new class() implements MigrationInterface {
     public function up(): int
     {
-        DB::getPdo()->exec('
+        DB::executeMigrationSql('
         ALTER TABLE config ADD KEY IF NOT EXISTS `item` (`item`);
         ALTER TABLE config ADD KEY IF NOT EXISTS `class` (`class`);
         ALTER TABLE config ADD KEY IF NOT EXISTS `is_public` (`is_public`);

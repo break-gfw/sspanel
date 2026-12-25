@@ -8,7 +8,7 @@ use App\Services\DB;
 return new class() implements MigrationInterface {
     public function up(): int
     {
-        DB::getPdo()->exec(
+        DB::executeMigrationSql(
             "CREATE TABLE `announcement` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '公告ID',
                 `status` tinyint(1) unsigned NOT NULL DEFAULT 1 COMMENT '公告状态',

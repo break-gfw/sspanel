@@ -116,16 +116,35 @@ function createTestConfig(array $items = []): void
 function cleanTestDatabase(): void
 {
     $db = \App\Services\DB::getPdo();
-    $db->exec('SET FOREIGN_KEY_CHECKS = 0');
-    
-    $tables = $db->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
+    $driver = \App\Services\DB::getDriver();
+
+    if ($driver === 'sqlite') {
+        $db->exec('PRAGMA foreign_keys = OFF');
+        $tables = $db->query("SELECT name FROM sqlite_master WHERE type = 'table'")->fetchAll(PDO::FETCH_COLUMN);
+    } elseif ($driver === 'pgsql') {
+        $tables = $db->query("SELECT tablename FROM pg_tables WHERE schemaname = 'public'")->fetchAll(PDO::FETCH_COLUMN);
+    } else {
+        $db->exec('SET FOREIGN_KEY_CHECKS = 0');
+        $tables = $db->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
+    }
+
     foreach ($tables as $table) {
         if ($table !== 'config' && $table !== 'migrations') {
-            $db->exec("TRUNCATE TABLE `{$table}`");
+            if ($driver === 'sqlite') {
+                $db->exec('DELETE FROM "' . str_replace('"', '""', $table) . '"');
+            } elseif ($driver === 'pgsql') {
+                $db->exec('TRUNCATE TABLE "' . str_replace('"', '""', $table) . '" RESTART IDENTITY CASCADE');
+            } else {
+                $db->exec("TRUNCATE TABLE `{$table}`");
+            }
         }
     }
-    
-    $db->exec('SET FOREIGN_KEY_CHECKS = 1');
+
+    if ($driver === 'sqlite') {
+        $db->exec('PRAGMA foreign_keys = ON');
+    } elseif ($driver !== 'pgsql') {
+        $db->exec('SET FOREIGN_KEY_CHECKS = 1');
+    }
 }
 
 /**

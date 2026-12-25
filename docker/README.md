@@ -48,7 +48,7 @@ The supported deployment is a single-host `docker compose`; several `web` replic
 | `SSPANEL_HTTP_PORT`、`SSPANEL_HTTPS_PORT` | `80`、`443` | 宿主机端口，可写成 `127.0.0.1:8080` / Host ports, may be `127.0.0.1:8080` |
 | `SERVER_NAME` | `SSPANEL_BASE_URL` 的域名 / host of `SSPANEL_BASE_URL` | Caddy 站点地址；`:80` 表示只提供 HTTP / Caddy site address; `:80` serves plain HTTP only |
 | `SSPANEL_KEY`、`SSPANEL_MU_KEY` | 首次启动随机生成 / generated on first start | Cookie 密钥与节点通信密钥 / Cookie key and node API key |
-| `SSPANEL_DB_HOST`、`SSPANEL_DB_PORT`、`SSPANEL_DB_DATABASE`、`SSPANEL_DB_USERNAME` | `mariadb`、`3306`、`sspanel`、`sspanel` | 外部数据库时修改 / Change for an external database |
+| `SSPANEL_DB_DRIVER`、`SSPANEL_DB_HOST`、`SSPANEL_DB_PORT`、`SSPANEL_DB_DATABASE`、`SSPANEL_DB_USERNAME` | `mariadb`、`mariadb`、`3306`、`sspanel`、`sspanel` | 数据库类型与外部数据库连接；类型可为 `mariadb`、`mysql`、`pgsql` 或 `sqlite` / Database type and external connection |
 | `SSPANEL_REDIS_HOST`、`SSPANEL_REDIS_PORT`、`SSPANEL_REDIS_PASSWORD` | `redis`、`6379`、空 empty | 外部 Redis 时修改 / Change for an external Redis |
 
 每个 `SSPANEL_*` 变量都可以改用 `<变量名>_FILE` 指向一个文件（如 Docker secrets 的 `/run/secrets/db_password`），文件内容即变量值。

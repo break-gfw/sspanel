@@ -15,6 +15,7 @@ $_ENV['baseUrl'] = sspanel_env('SSPANEL_BASE_URL', $_ENV['baseUrl']);
 $_ENV['webAPIUrl'] = $_ENV['baseUrl'];
 $_ENV['subUrl'] = $_ENV['baseUrl'];
 
+$_ENV['db_driver'] = sspanel_env('SSPANEL_DB_DRIVER', 'mariadb');
 $_ENV['db_host'] = sspanel_env('SSPANEL_DB_HOST', 'mariadb');
 $_ENV['db_socket'] = '';
 $_ENV['db_port'] = sspanel_env('SSPANEL_DB_PORT', '3306');

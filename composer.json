@@ -81,6 +81,7 @@
     },
     "require-dev": {
         "dg/bypass-finals": "^1",
+        "fakerphp/faker": "^1.24",
         "nunomaduro/phpinsights": "*",
         "pestphp/pest": "^5.0",
         "phpunit/phpunit": "^13.0"

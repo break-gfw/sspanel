@@ -204,10 +204,14 @@ final class Cron
 
         // From the start of the cron run, so that slow jobs before the queue do not delay a retry.
         $run = (int) $_SERVER['REQUEST_TIME'];
-        $ids = (new EmailQueue())->whereRaw("COALESCE(CAST(JSON_EXTRACT(`array`, '$._retry.due') AS UNSIGNED), 0) <= ?", [$run])
-            ->orderBy('id')
-            ->pluck('id')
-            ->all();
+        $ids = [];
+        foreach ((new EmailQueue())->orderBy('id')->get(['id', 'array']) as $email) {
+            $array = json_decode((string) $email->array, true);
+            $due = (int) ($array['_retry']['due'] ?? 0);
+            if ($due <= $run) {
+                $ids[] = (int) $email->id;
+            }
+        }
 
         if ($ids === []) {
             echo Tools::toDateTime(time()) . ' 邮件队列里没有要发的邮件' . PHP_EOL;
@@ -233,7 +237,9 @@ final class Cron
             }
 
             DB::beginTransaction();
-            $email_queues = DB::select('SELECT * FROM email_queue WHERE id = ? FOR UPDATE SKIP LOCKED', [$id]);
+            $email_queues = DB::getDriver() === 'sqlite'
+                ? DB::select('SELECT * FROM email_queue WHERE id = ?', [$id])
+                : DB::select('SELECT * FROM email_queue WHERE id = ? FOR UPDATE SKIP LOCKED', [$id]);
 
             if ($email_queues === []) {
                 DB::commit();
@@ -764,7 +770,11 @@ final class Cron
 
         foreach (array_chunk($expired, 1000) as $ids) {
             DB::beginTransaction();
-            $emails = (new EmailQueue())->whereIn('id', $ids)->lock('FOR UPDATE SKIP LOCKED')->pluck('to_email', 'id')->all();
+            $query = (new EmailQueue())->whereIn('id', $ids);
+            if (DB::getDriver() !== 'sqlite') {
+                $query->lock('FOR UPDATE SKIP LOCKED');
+            }
+            $emails = $query->pluck('to_email', 'id')->all();
             (new EmailQueue())->whereIn('id', array_keys($emails))->delete();
             DB::commit();
             array_push($dropped, ...array_values($emails));

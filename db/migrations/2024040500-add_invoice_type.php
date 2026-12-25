@@ -8,7 +8,7 @@ use App\Services\DB;
 return new class() implements MigrationInterface {
     public function up(): int
     {
-        DB::getPdo()->exec("
+        DB::executeMigrationSql("
             ALTER TABLE invoice ADD COLUMN IF NOT EXISTS `type` varchar(255) NOT NULL DEFAULT 'product' COMMENT '类型';
             ALTER TABLE invoice ADD KEY IF NOT EXISTS `type` (`type`);
             ALTER TABLE invoice MODIFY COLUMN `user_id` bigint(20) unsigned NOT NULL DEFAULT 0 COMMENT '归属用户ID';
@@ -28,7 +28,7 @@ return new class() implements MigrationInterface {
 
     public function down(): int
     {
-        DB::getPdo()->exec('
+        DB::executeMigrationSql('
             ALTER TABLE invoice DROP COLUMN IF EXISTS `type`;
             ALTER TABLE invoice DROP KEY IF EXISTS `type`;
         ');

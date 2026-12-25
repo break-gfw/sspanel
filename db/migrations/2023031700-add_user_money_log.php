@@ -8,7 +8,7 @@ use App\Services\DB;
 return new class() implements MigrationInterface {
     public function up(): int
     {
-        DB::getPdo()->exec("CREATE TABLE IF NOT EXISTS `user_money_log` (
+        DB::executeMigrationSql("CREATE TABLE IF NOT EXISTS `user_money_log` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `user_id` bigint(20) unsigned NOT NULL DEFAULT 0 COMMENT '用户ID',
                 `before` decimal(10,2) NOT NULL DEFAULT 0 COMMENT '用户变动前账户余额',
@@ -25,7 +25,7 @@ return new class() implements MigrationInterface {
 
     public function down(): int
     {
-        DB::getPdo()->exec('DROP TABLE IF EXISTS `user_money_log`;');
+        DB::executeMigrationSql('DROP TABLE IF EXISTS `user_money_log`;');
 
         return 2023030500;
     }

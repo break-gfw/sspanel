@@ -8,14 +8,14 @@ use App\Services\DB;
 return new class() implements MigrationInterface {
     public function up(): int
     {
-        DB::getPdo()->exec('DROP TABLE IF EXISTS `user_token`');
+        DB::executeMigrationSql('DROP TABLE IF EXISTS `user_token`');
 
         return 2023021600;
     }
 
     public function down(): int
     {
-        DB::getPdo()->exec(
+        DB::executeMigrationSql(
             'CREATE TABLE IF NOT EXISTS `user_token` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
                 `token` varchar(255) DEFAULT NULL,

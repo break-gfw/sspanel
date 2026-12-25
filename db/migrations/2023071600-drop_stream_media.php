@@ -8,7 +8,7 @@ use App\Services\DB;
 return new class() implements MigrationInterface {
     public function up(): int
     {
-        DB::getPdo()->exec('
+        DB::executeMigrationSql('
             DROP TABLE IF EXISTS `stream_media`;
         ');
 
@@ -17,7 +17,7 @@ return new class() implements MigrationInterface {
 
     public function down(): int
     {
-        DB::getPdo()->exec(
+        DB::executeMigrationSql(
             "CREATE TABLE IF NOT EXISTS `stream_media` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '记录ID',
                 `node_id` bigint(20) unsigned NOT NULL DEFAULT 0 COMMENT '节点ID',

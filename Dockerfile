@@ -14,7 +14,7 @@ FROM dunglas/frankenphp:1-php8.4-trixie
 ARG TARGETARCH
 ARG SUPERCRONIC_VERSION=v0.2.51
 
-RUN install-php-extensions bcmath gmp opcache pdo_mysql redis yaml zip \
+RUN install-php-extensions bcmath gmp opcache pdo_mysql pdo_pgsql pdo_sqlite redis yaml zip \
     && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 # Checksums are the SHA1SUM values published with the supercronic release.

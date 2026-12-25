@@ -8,7 +8,7 @@ use App\Services\DB;
 return new class() implements MigrationInterface {
     public function up(): int
     {
-        DB::getPdo()->exec('
+        DB::executeMigrationSql('
             DROP TABLE IF EXISTS `email_verify`;
             DROP TABLE IF EXISTS `user_password_reset`;
             DROP TABLE IF EXISTS `telegram_session`;
@@ -19,7 +19,7 @@ return new class() implements MigrationInterface {
 
     public function down(): int
     {
-        DB::getPdo()->exec(
+        DB::executeMigrationSql(
             "CREATE TABLE IF NOT EXISTS `email_verify` (
                 `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT COMMENT '记录ID',
                 `email` varchar(255) NOT NULL DEFAULT '' COMMENT '邮箱',
