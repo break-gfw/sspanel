@@ -17,19 +17,6 @@ use function json_encode;
 
 final class NodeToken implements MiddlewareInterface
 {
-    private function unauthorized(string $message): ResponseInterface
-    {
-        $response = AppFactory::determineResponseFactory()
-            ->createResponse(401)
-            ->withHeader('Content-Type', 'application/json');
-        $response->getBody()->write(json_encode([
-            'ret' => 0,
-            'msg' => $message,
-        ], JSON_THROW_ON_ERROR));
-
-        return $response;
-    }
-
     /**
      * @throws RedisException
      */
@@ -68,5 +55,17 @@ final class NodeToken implements MiddlewareInterface
         }
 
         return $handler->handle($request);
+    }
+    private function unauthorized(string $message): ResponseInterface
+    {
+        $response = AppFactory::determineResponseFactory()
+            ->createResponse(401)
+            ->withHeader('Content-Type', 'application/json');
+        $response->getBody()->write(json_encode([
+            'ret' => 0,
+            'msg' => $message,
+        ], JSON_THROW_ON_ERROR));
+
+        return $response;
     }
 }

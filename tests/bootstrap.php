@@ -38,4 +38,3 @@ foreach ($directories as $dir) {
 }
 
 require_once __DIR__ . '/helpers.php';
-

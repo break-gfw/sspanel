@@ -14,7 +14,7 @@ describe('Cookie::set', function () {
         // In CLI environment, we can't test setcookie directly
         // Instead, we verify the method accepts correct parameters
         // If this doesn't throw an error, the method signature is correct
-        expect(fn() => Cookie::set($data, $time))->not->toThrow(\Exception::class);
+        expect(fn () => Cookie::set($data, $time))->not->toThrow(\Exception::class);
     });
 });
 
@@ -26,7 +26,7 @@ describe('Cookie::setWithDomain', function () {
 
         // In CLI environment, we can't test setcookie directly
         // Instead, we verify the method accepts correct parameters
-        expect(fn() => Cookie::setWithDomain($data, $time, $domain))->not->toThrow(\Exception::class);
+        expect(fn () => Cookie::setWithDomain($data, $time, $domain))->not->toThrow(\Exception::class);
     });
 });
 
@@ -34,9 +34,9 @@ describe('Cookie::get', function () {
     it('retrieves cookie value from $_COOKIE superglobal', function () {
         // Test get method by directly setting $_COOKIE
         $_COOKIE['testKey'] = 'testValue';
-        
+
         expect(Cookie::get('testKey'))->toBe('testValue');
-        
+
         // Clean up
         unset($_COOKIE['testKey']);
     });

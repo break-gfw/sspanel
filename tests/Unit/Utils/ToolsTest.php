@@ -17,9 +17,9 @@ afterEach(function () {
 describe('Tools::getIpLocation', function () {
     it('returns error message when maxmind service is not configured', function () {
         $_ENV['maxmind_license_key'] = '';
-        
+
         $msg = Tools::getIpLocation('8.8.8.8');
-        
+
         expect($msg)
             ->toBeString()
             ->toBe('GeoIP2 service not configured');
@@ -30,7 +30,7 @@ describe('Tools::autoBytes', function () {
     it('converts bytes to human readable format', function () {
         $size = 1024;
         $bytes = Tools::autoBytes($size);
-        
+
         expect($bytes)
             ->toBeString()
             ->toBe('1KB');
@@ -39,7 +39,7 @@ describe('Tools::autoBytes', function () {
     it('returns 0B for negative values', function () {
         $size = -1024;
         $bytes = Tools::autoBytes($size);
-        
+
         expect($bytes)
             ->toBeString()
             ->toBe('0B');
@@ -78,7 +78,7 @@ describe('Tools::mbToB', function () {
         $traffic = 1;
         $mb = 1048576;
         $result = Tools::mbToB($traffic);
-        
+
         expect($result)
             ->toBeInt()
             ->toBe($traffic * $mb);
@@ -94,7 +94,7 @@ describe('Tools::gbToB', function () {
         $traffic = 1;
         $gb = 1048576 * 1024;
         $result = Tools::gbToB($traffic);
-        
+
         expect($result)
             ->toBeInt()
             ->toBe($traffic * $gb);
@@ -110,7 +110,7 @@ describe('Tools::bToGB', function () {
         $traffic = 1048576 * 1024; // 1 GB in bytes
         $gb = 1048576 * 1024;
         $result = Tools::bToGB($traffic);
-        
+
         expect($result)
             ->toBeFloat()
             ->toBe(1.0);
@@ -126,7 +126,7 @@ describe('Tools::bToMB', function () {
         $traffic = 1048576; // 1 MB in bytes
         $mb = 1048576;
         $result = Tools::bToMB($traffic);
-        
+
         expect($result)
             ->toBeFloat()
             ->toBe(1.0);
@@ -140,16 +140,16 @@ describe('Tools::bToMB', function () {
 describe('Tools::genSubToken', function () {
     it('generates token with specified length', function () {
         $_ENV['sub_token_len'] = 10;
-        
+
         $token = Tools::genSubToken();
-        
+
         expect(strlen($token))->toBe(10);
     });
 
     it('uses default length when ENV is 0 or negative', function () {
         $_ENV['sub_token_len'] = 0;
         expect(strlen(Tools::genSubToken()))->toBe(8);
-        
+
         $_ENV['sub_token_len'] = -5;
         expect(strlen(Tools::genSubToken()))->toBe(8);
     });
@@ -158,7 +158,7 @@ describe('Tools::genSubToken', function () {
 describe('Tools::genRandomChar', function () {
     it('generates random string with default length', function () {
         $randomString = Tools::genRandomChar();
-        
+
         expect($randomString)
             ->toBeString()
             ->and(strlen($randomString))->toBe(8);
@@ -167,7 +167,7 @@ describe('Tools::genRandomChar', function () {
     it('generates random string with specified length', function () {
         $length = 10;
         $randomString = Tools::genRandomChar($length);
-        
+
         expect($randomString)
             ->toBeString()
             ->and(strlen($randomString))->toBe($length);
@@ -175,7 +175,7 @@ describe('Tools::genRandomChar', function () {
 
     it('enforces minimum length of 2', function () {
         $randomString = Tools::genRandomChar(1);
-        
+
         expect($randomString)
             ->toBeString()
             ->and(strlen($randomString))->toBe(2);
@@ -186,9 +186,9 @@ describe('Tools::genSs2022UserPk', function () {
     it('generates correct private key for AES-128', function () {
         $passwd = 'password';
         $method = '2022-blake3-aes-128-gcm';
-        
+
         $pk = Tools::genSs2022UserPk($passwd, $method);
-        
+
         expect($pk)
             ->toBeString()
             ->toBe('YzAwNjdkNGFmNGU4N2YwMA==');
@@ -197,9 +197,9 @@ describe('Tools::genSs2022UserPk', function () {
     it('generates correct private key for AES-256', function () {
         $passwd = 'password';
         $method = '2022-blake3-aes-256-gcm';
-        
+
         $pk = Tools::genSs2022UserPk($passwd, $method);
-        
+
         expect($pk)
             ->toBeString()
             ->toBe('YzAwNjdkNGFmNGU4N2YwMGRiYWM2M2I2MTU2ODI4MjM=');
@@ -207,7 +207,7 @@ describe('Tools::genSs2022UserPk', function () {
 
     it('returns false for invalid method', function () {
         $pk = Tools::genSs2022UserPk('password', 'bomb_three_gorges_dam');
-        
+
         expect($pk)->toBeFalse();
     });
 });
@@ -215,13 +215,13 @@ describe('Tools::genSs2022UserPk', function () {
 describe('Tools::toDateTime', function () {
     it('converts timestamp to datetime string', function () {
         expect(date_default_timezone_set('Etc/GMT-8'))->toBeTrue();
-        
+
         $time = 612907200; // 1989-06-04 04:00:00 UTC+8
         $result = Tools::toDateTime($time);
         expect($result)
             ->toBeString()
             ->toBe('1989-06-04 04:00:00');
-        
+
         $time = -1830412800; // 1912-01-01 00:00:00 UTC+8
         $result = Tools::toDateTime($time);
         expect($result)
@@ -233,18 +233,18 @@ describe('Tools::toDateTime', function () {
 describe('Tools::getDir', function () {
     it('returns directory contents', function () {
         $dir1 = 'tests/testDir';
-        
+
         $result1 = Tools::getDir($dir1);
-        
+
         // Just check that it returns an array (directory structure may vary)
         expect($result1)->toBeArray();
     });
 
     it('returns .gitkeep for empty directory', function () {
         $dir2 = 'tests/testDir/emptyDir';
-        
+
         $result2 = Tools::getDir($dir2);
-        
+
         expect($result2)->toMatchArray(['.gitkeep']);
     });
 });
@@ -264,9 +264,9 @@ describe('Tools::getSsMethod', function () {
             'simple_obfs_tls',
             'simple_obfs_tls_compatible',
         ];
-        
+
         $result = Tools::getSsMethod('ss_obfs');
-        
+
         expect($result)->toBe($expected);
     });
 
@@ -278,7 +278,7 @@ describe('Tools::getSsMethod', function () {
             'chacha20-ietf-poly1305',
             'xchacha20-ietf-poly1305',
         ];
-        
+
         expect(Tools::getSsMethod('default'))->toBe($expected)
             ->and(Tools::getSsMethod('randomString'))->toBe($expected)
             ->and(Tools::getSsMethod())->toBe($expected);

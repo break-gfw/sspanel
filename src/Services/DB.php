@@ -32,14 +32,12 @@ final class DB extends Manager
                 $database = rtrim((string) (defined('BASE_PATH') ? BASE_PATH : getcwd()), '/') . '/' . ltrim($database, '/');
             }
 
-            $config = [
+            return [
                 'driver' => 'sqlite',
                 'database' => $database,
                 'prefix' => $_ENV['db_prefix'] ?? '',
                 'foreign_key_constraints' => true,
             ];
-
-            return $config;
         }
 
         if ($_ENV['enable_db_rw_split'] ?? false) {
@@ -172,8 +170,8 @@ final class DB extends Manager
 
         $sql = preg_replace_callback(
             '/ALTER TABLE\s+"?([\w]+)"?\s+ADD\s+(UNIQUE\s+)?KEY\s+(?:IF\s+NOT\s+EXISTS\s+)?"([^"]+)"\s*\(([^)]*)\)/i',
-            static fn (array $m): string => 'CREATE ' . (! empty($m[2]) ? 'UNIQUE ' : '')
-                . 'INDEX IF NOT EXISTS "' . (! empty($m[2]) ? 'unique_' : 'index_') . $m[1] . '_' . $m[3]
+            static fn (array $m): string => 'CREATE ' . (isset($m[2]) && $m[2] !== '' ? 'UNIQUE ' : '')
+                . 'INDEX IF NOT EXISTS "' . (isset($m[2]) && $m[2] !== '' ? 'unique_' : 'index_') . $m[1] . '_' . $m[3]
                 . '" ON "' . $m[1] . '" (' . $m[4] . ')',
             $sql
         ) ?? $sql;
@@ -218,7 +216,7 @@ final class DB extends Manager
                 } elseif (preg_match('/^ALTER\s+TABLE\s+"?([\w]+)"?\s+MODIFY\s+COLUMN\s+"?([\w]+)"?(.*)$/is', $sql, $modify)) {
                     $sql = self::convertPostgreSQLModify($modify[1], $modify[2], $modify[3]);
                 } elseif (preg_match('/^ALTER\s+TABLE\s+"?([\w]+)"?\s+DROP\s+(UNIQUE\s+)?KEY\s+(?:IF\s+EXISTS\s+)?"?([\w]+)"?/i', $sql, $dropKey)) {
-                    $sql = 'DROP INDEX IF EXISTS "' . (! empty($dropKey[2]) ? 'unique_' : 'index_')
+                    $sql = 'DROP INDEX IF EXISTS "' . (isset($dropKey[2]) && $dropKey[2] !== '' ? 'unique_' : 'index_')
                         . $dropKey[1] . '_' . $dropKey[3] . '"';
                 } else {
                     $sql = self::convertSqlTypes($sql, 'pgsql');
@@ -276,7 +274,7 @@ final class DB extends Manager
     {
         try {
             $rows = self::select(
-                "SELECT is_identity FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = ? AND column_name = ?",
+                'SELECT is_identity FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = ? AND column_name = ?',
                 [$table, $column]
             );
 
@@ -290,7 +288,7 @@ final class DB extends Manager
     {
         try {
             $rows = self::select(
-                "SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = ? AND column_name = ?",
+                'SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = ? AND column_name = ?',
                 [$table, $column]
             );
 
@@ -310,9 +308,7 @@ final class DB extends Manager
         $sql = preg_replace('/(?<=\s)uuid(?=\s)/i', 'UUID', $sql) ?? $sql;
         $sql = preg_replace('/(?<!["`])\bdatetime\b(?!["`])/i', 'TIMESTAMP', $sql) ?? $sql;
         $sql = preg_replace('/\b(?:float|double)(?:\s+unsigned)?/i', 'NUMERIC', $sql) ?? $sql;
-        $sql = preg_replace('/\bdecimal\(([^)]*)\)(?:\s+unsigned)?/i', 'NUMERIC($1)', $sql) ?? $sql;
-
-        return $sql;
+        return preg_replace('/\bdecimal\(([^)]*)\)(?:\s+unsigned)?/i', 'NUMERIC($1)', $sql) ?? $sql;
     }
 
     private static function convertSQLiteCreateTable(string $sql): string
@@ -354,9 +350,7 @@ final class DB extends Manager
         }
 
         $sql = preg_replace('/\bUNSIGNED\b/i', '', $sql) ?? $sql;
-        $sql = preg_replace('/\s+CHECK\s*\(json_valid\([^)]+\)\)/i', '', $sql) ?? $sql;
-
-        return $sql;
+        return preg_replace('/\s+CHECK\s*\(json_valid\([^)]+\)\)/i', '', $sql) ?? $sql;
     }
 
     private static function stripTableKeys(string $sql, string $driver): array
@@ -370,7 +364,7 @@ final class DB extends Manager
             '/,\s*(UNIQUE\s+)?KEY\s+(?:IF\s+NOT\s+EXISTS\s+)?"?([\w]+)"?\s*\(([^)]*)\)/i',
             static function (array $m) use (&$indexes, $table): string {
                 if ($table !== '') {
-                    $unique = ! empty($m[1]);
+                    $unique = isset($m[1]) && $m[1] !== '';
                     $indexes[] = ($unique ? 'CREATE UNIQUE INDEX' : 'CREATE INDEX')
                         . ' IF NOT EXISTS "' . ($unique ? 'unique_' : 'index_') . $table . '_' . $m[2]
                         . '" ON "' . $table . '" (' . trim($m[3]) . ')';
@@ -386,8 +380,9 @@ final class DB extends Manager
             static function (array $m) use (&$indexes, $table): string {
                 if ($table !== '') {
                     $suffix = preg_replace('/[^a-zA-Z0-9]+/', '_', trim($m[2]));
-                    $indexes[] = (! empty($m[1]) ? 'CREATE UNIQUE INDEX' : 'CREATE INDEX')
-                        . ' IF NOT EXISTS "' . (! empty($m[1]) ? 'unique_' : 'index_') . $table . '_' . $suffix
+                    $unique = isset($m[1]) && $m[1] !== '';
+                    $indexes[] = ($unique ? 'CREATE UNIQUE INDEX' : 'CREATE INDEX')
+                        . ' IF NOT EXISTS "' . ($unique ? 'unique_' : 'index_') . $table . '_' . $suffix
                         . '" ON "' . $table . '" (' . trim($m[2]) . ')';
                 }
 
@@ -418,8 +413,9 @@ final class DB extends Manager
             }
             if (preg_match('/^(UNIQUE\s+)?KEY\s+(?:IF\s+NOT\s+EXISTS\s+)?"?([^"\s]+)"?\s*\(([^)]*)\)/i', $trimmed, $key)) {
                 if ($table !== '') {
-                    $prefix = ! empty($key[1]) ? 'CREATE UNIQUE INDEX' : 'CREATE INDEX';
-                    $namePrefix = ! empty($key[1]) ? 'unique_' : 'index_';
+                    $unique = isset($key[1]) && $key[1] !== '';
+                    $prefix = $unique ? 'CREATE UNIQUE INDEX' : 'CREATE INDEX';
+                    $namePrefix = $unique ? 'unique_' : 'index_';
                     $indexes[] = $prefix . ' IF NOT EXISTS "' . $namePrefix . $table . '_' . $key[2] . '" ON "' . $table . '" (' . trim($key[3]) . ')';
                 }
                 continue;

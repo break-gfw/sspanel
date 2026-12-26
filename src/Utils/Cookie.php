@@ -5,26 +5,16 @@ declare(strict_types=1);
 namespace App\Utils;
 
 use function bin2hex;
+use function filter_var;
 use function is_string;
+use function parse_url;
 use function preg_match;
 use function random_bytes;
 use function time;
-use function filter_var;
-use function parse_url;
 use const FILTER_VALIDATE_IP;
 
 final class Cookie
 {
-    private static function isSecure(): bool
-    {
-        $cookieSecure = getenv('SSPANEL_COOKIE_SECURE');
-        if ($cookieSecure !== false) {
-            return filter_var($cookieSecure, FILTER_VALIDATE_BOOLEAN);
-        }
-
-        return str_starts_with((string) ($_ENV['baseUrl'] ?? 'https://'), 'https://');
-    }
-
     public static function set(array $arg, int $time): void
     {
         foreach ($arg as $key => $value) {
@@ -82,5 +72,14 @@ final class Cookie
     public static function forget(string $key): void
     {
         self::set([$key => ''], time() - 1);
+    }
+    private static function isSecure(): bool
+    {
+        $cookieSecure = getenv('SSPANEL_COOKIE_SECURE');
+        if ($cookieSecure !== false) {
+            return filter_var($cookieSecure, FILTER_VALIDATE_BOOLEAN);
+        }
+
+        return str_starts_with((string) ($_ENV['baseUrl'] ?? 'https://'), 'https://');
     }
 }

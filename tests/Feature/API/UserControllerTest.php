@@ -17,7 +17,7 @@ beforeEach(function () {
     // Clear previous test data
     Node::where('name', 'Test Node')->delete();
     User::where('email', 'LIKE', 'test%@example.com')->delete();
-    
+
     // Create test node
     $this->node = new Node();
     $this->node->name = 'Test Node';
@@ -41,17 +41,17 @@ describe('UserController API - Trojan Node', function () {
     it('returns user list for trojan node', function () {
         // Create test users
         $users = createUsers(3);
-        
+
         // Send request
         $response = $this->get('/mod_mu/users?node_id=' . $this->node->id . '&key=' . $_ENV['muKey']);
-        
+
         // Verify response
         assertResponseStatus(200, $response);
         assertJsonResponse($response);
-        
+
         $data = getJsonData($response);
         expect($data['ret'])->toBe(1);
-        
+
         foreach ($users as $user) {
             $userData = findUserData($data['data'], $user->id);
 
@@ -88,22 +88,22 @@ describe('UserController API - Shadowsocks 2022 Node', function () {
         // Update node type
         $this->node->sort = 1;
         $this->node->save();
-        
+
         // Create test users
         $sourceUser = createUsers(1)[0];
         $sourceUser->passwd = 'password';
         $sourceUser->save();
-        
+
         // Send request
         $response = $this->get('/mod_mu/users?node_id=' . $this->node->id . '&key=' . $_ENV['muKey']);
-        
+
         // Verify response
         assertResponseStatus(200, $response);
         assertJsonResponse($response);
-        
+
         $data = getJsonData($response);
         expect($data['ret'])->toBe(1);
-        
+
         // Verify Shadowsocks 2022 returns a derived user password
         $userData = findUserData($data['data'], $sourceUser->id);
         expect($userData)
@@ -118,7 +118,7 @@ describe('UserController API Authentication', function () {
     it('rejects invalid node key', function () {
         // Use wrong key
         $response = $this->get('/mod_mu/users?node_id=' . $this->node->id . '&key=invalid_key');
-        
+
         // Verify returns 401
         assertResponseStatus(401, $response);
     });
@@ -130,7 +130,7 @@ describe('UserController API Traffic Reporting', function () {
         $user = createUsers(1)[0];
         $initialU = $user->u;
         $initialD = $user->d;
-        
+
         // Report traffic
         $trafficData = [
             [
@@ -139,19 +139,19 @@ describe('UserController API Traffic Reporting', function () {
                 'd' => 2048 * 1024, // 2MB
             ],
         ];
-        
+
         $response = $this->post('/mod_mu/users/traffic?node_id=' . $this->node->id . '&key=' . $_ENV['muKey'], [
             'data' => $trafficData,
         ]);
-        
+
         // Verify response
         assertResponseStatus(200, $response);
         assertJsonResponse($response);
-        
+
         $data = getJsonData($response);
         expect($data['ret'])->toBe(1)
             ->and($data['msg'])->toBe('ok');
-        
+
         // Verify traffic update
         $user->refresh();
         expect($user->u)->toBe($initialU + 1024 * 1024)
@@ -305,16 +305,16 @@ describe('UserController API Caching', function () {
 
         // First request
         $response1 = $this->get('/mod_mu/users?node_id=' . $this->node->id . '&key=' . $_ENV['muKey']);
-        
+
         assertResponseStatus(200, $response1);
         $etag = $response1->getHeaderLine('ETag');
         expect($etag)->not->toBeEmpty();
-        
+
         // Second request with ETag
         $response2 = $this->get('/mod_mu/users?node_id=' . $this->node->id . '&key=' . $_ENV['muKey'], [
             'If-None-Match' => $etag,
         ]);
-        
+
         // Should return 304
         assertResponseStatus(304, $response2);
     });

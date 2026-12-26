@@ -67,7 +67,7 @@ describe('ResponseHelper::successWithDataEtag', function () {
         $guzzleFactory = new HttpFactory();
         $requestFactory = new DecoratedServerRequestFactory($guzzleFactory);
         $request = $requestFactory->createServerRequest('GET', '/');
-        
+
         $data = ['foo' => 'bar'];
 
         $result = ResponseHelper::successWithDataEtag($request, $this->response, $data);

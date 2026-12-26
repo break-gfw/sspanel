@@ -9,50 +9,50 @@ use App\Models\User;
 class UserFactory
 {
     protected array $attributes = [];
-    
+
     public function create(array $attributes = []): User
     {
         $data = array_merge($this->getDefaults(), $this->attributes, $attributes);
-        
+
         $user = new User();
         foreach ($data as $key => $value) {
             $user->$key = $value;
         }
         $user->save();
-        
+
         return $user;
     }
-    
+
     public function make(array $attributes = []): User
     {
         $data = array_merge($this->getDefaults(), $this->attributes, $attributes);
-        
+
         $user = new User();
         foreach ($data as $key => $value) {
             $user->$key = $value;
         }
-        
+
         return $user;
     }
-    
+
     public function count(int $count): self
     {
         $factory = clone $this;
         $factory->count = $count;
         return $factory;
     }
-    
+
     public function state(array $attributes): self
     {
         $factory = clone $this;
         $factory->attributes = array_merge($factory->attributes, $attributes);
         return $factory;
     }
-    
+
     protected function getDefaults(): array
     {
         $faker = \Faker\Factory::create();
-        
+
         return [
             'email' => $faker->unique()->safeEmail,
             'username' => $faker->userName,
@@ -78,7 +78,7 @@ class UserFactory
             'class_expire' => date('Y-m-d H:i:s', strtotime('+1 month')),
         ];
     }
-    
+
     /**
      * Create admin user
      */
@@ -86,7 +86,7 @@ class UserFactory
     {
         return (new self())->state(['is_admin' => 1]);
     }
-    
+
     /**
      * Create banned user
      */
@@ -94,7 +94,7 @@ class UserFactory
     {
         return (new self())->state(['is_banned' => 1]);
     }
-    
+
     /**
      * Create VIP user
      */

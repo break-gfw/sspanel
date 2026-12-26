@@ -28,7 +28,7 @@ describe('TOTP::getGaUrl', function () {
         $user = new User();
         $user->email = 'test@example.com';
         $token = 'SECRET';
-        
+
         $url = TOTP::getGaUrl($user, $token);
 
         expect($url)

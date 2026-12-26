@@ -16,9 +16,9 @@ describe('Hash::cookieHash', function () {
         $passHash = 'password';
         $uid = 69;
         $expire_in = 69420;
-        
+
         $result = Hash::cookieHash($passHash, $uid, $expire_in);
-        
+
         expect($result)
             ->toBeString()
             ->and(strlen($result))->toBe(45)
@@ -32,9 +32,9 @@ describe('Hash::ipHash', function () {
         $ip = '192.168.0.1';
         $uid = 69;
         $expire_in = 69420;
-        
+
         $result = Hash::ipHash($ip, $uid, $expire_in);
-        
+
         expect($result)
             ->toBeString()
             ->and(strlen($result))->toBe(45)
@@ -48,9 +48,9 @@ describe('Hash::deviceHash', function () {
         $device = 'Firefox/119.0';
         $uid = 69;
         $expire_in = 69420;
-        
+
         $result = Hash::deviceHash($device, $uid, $expire_in);
-        
+
         expect($result)
             ->toBeString()
             ->and(strlen($result))->toBe(45)
@@ -66,9 +66,9 @@ describe('Hash password functions', function () {
     test('bcrypt method hashes and validates correctly', function () {
         $_ENV['pwdMethod'] = 'bcrypt';
         $password = 'password';
-        
+
         $hashedPassword = Hash::passwordHash($password);
-        
+
         expect(Hash::checkPassword($hashedPassword, $password))->toBeTrue()
             ->and(Hash::checkPassword($hashedPassword, 'wrong_password'))->toBeFalse();
     });
@@ -76,9 +76,9 @@ describe('Hash password functions', function () {
     test('argon2i method hashes and validates correctly', function () {
         $_ENV['pwdMethod'] = 'argon2i';
         $password = 'password';
-        
+
         $hashedPassword = Hash::passwordHash($password);
-        
+
         expect(Hash::checkPassword($hashedPassword, $password))->toBeTrue()
             ->and(Hash::checkPassword($hashedPassword, 'wrong_password'))->toBeFalse();
     });
@@ -86,9 +86,9 @@ describe('Hash password functions', function () {
     test('argon2id method hashes and validates correctly', function () {
         $_ENV['pwdMethod'] = 'argon2id';
         $password = 'password';
-        
+
         $hashedPassword = Hash::passwordHash($password);
-        
+
         expect(Hash::checkPassword($hashedPassword, $password))->toBeTrue()
             ->and(Hash::checkPassword($hashedPassword, 'wrong_password'))->toBeFalse();
     });
@@ -96,9 +96,9 @@ describe('Hash password functions', function () {
     test('sha256 method hashes and validates correctly', function () {
         $_ENV['pwdMethod'] = 'sha256';
         $password = 'password';
-        
+
         $hashedPassword = Hash::passwordHash($password);
-        
+
         expect(Hash::checkPassword($hashedPassword, $password))->toBeTrue()
             ->and(Hash::checkPassword($hashedPassword, 'wrong_password'))->toBeFalse();
     });
@@ -106,9 +106,9 @@ describe('Hash password functions', function () {
     test('sha3 method hashes and validates correctly', function () {
         $_ENV['pwdMethod'] = 'sha3';
         $password = 'password';
-        
+
         $hashedPassword = Hash::passwordHash($password);
-        
+
         expect(Hash::checkPassword($hashedPassword, $password))->toBeTrue()
             ->and(Hash::checkPassword($hashedPassword, 'wrong_password'))->toBeFalse();
     });

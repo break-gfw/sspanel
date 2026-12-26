@@ -12,8 +12,6 @@ use App\Services\Cron;
 use App\Services\DB;
 use App\Services\Mail;
 
-use const PHP_EOL;
-
 require __DIR__ . '/../bootstrap.php';
 
 $job = json_decode($argv[1], true);

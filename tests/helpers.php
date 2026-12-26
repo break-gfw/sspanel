@@ -8,7 +8,7 @@ declare(strict_types=1);
 function createTestUser(array $attributes = []): \App\Models\User
 {
     $faker = \Faker\Factory::create();
-    
+
     $defaults = [
         'email' => $faker->unique()->safeEmail,
         'username' => $faker->userName,
@@ -27,12 +27,12 @@ function createTestUser(array $attributes = []): \App\Models\User
         'is_banned' => 0,
         'reg_date' => date('Y-m-d H:i:s'),
     ];
-    
+
     $user = new \App\Models\User();
     foreach (array_merge($defaults, $attributes) as $key => $value) {
         $user->$key = $value;
     }
-    
+
     return $user;
 }
 
@@ -42,7 +42,7 @@ function createTestUser(array $attributes = []): \App\Models\User
 function createTestNode(array $attributes = []): \App\Models\Node
 {
     static $nodeId = 1;
-    
+
     $defaults = [
         'id' => $nodeId++,
         'name' => 'Test Node ' . $nodeId,
@@ -55,12 +55,12 @@ function createTestNode(array $attributes = []): \App\Models\Node
         'node_group' => 0,
         'custom_config' => '{}',
     ];
-    
+
     $node = new \App\Models\Node();
     foreach (array_merge($defaults, $attributes) as $key => $value) {
         $node->$key = $value;
     }
-    
+
     return $node;
 }
 
@@ -71,11 +71,11 @@ function assertJsonResponse($response): array
 {
     $contentType = $response->getHeaderLine('Content-Type');
     PHPUnit\Framework\Assert::assertStringContainsString('application/json', $contentType);
-    
+
     $body = (string) $response->getBody();
     $data = json_decode($body, true);
     PHPUnit\Framework\Assert::assertIsArray($data);
-    
+
     return $data;
 }
 
@@ -85,7 +85,7 @@ function assertJsonResponse($response): array
 function assertSuccessResponse($response): void
 {
     PHPUnit\Framework\Assert::assertEquals(200, $response->getStatusCode());
-    
+
     $data = assertJsonResponse($response);
     PHPUnit\Framework\Assert::assertEquals(1, $data['ret'] ?? $data['success'] ?? 0);
 }
@@ -104,7 +104,7 @@ function createTestConfig(array $items = []): void
         'min_port' => 10000,
         'max_port' => 65535,
     ];
-    
+
     foreach (array_merge($defaults, $items) as $key => $value) {
         \App\Models\Config::set($key, $value);
     }
@@ -155,9 +155,9 @@ function runSqlFile(string $file): void
     $sql = file_get_contents($file);
     $statements = array_filter(
         array_map('trim', explode(';', $sql)),
-        fn($s) => !empty($s)
+        fn ($s) => !empty($s)
     );
-    
+
     $db = \App\Services\DB::getPdo();
     foreach ($statements as $statement) {
         $db->exec($statement);

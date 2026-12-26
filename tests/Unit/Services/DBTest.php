@@ -222,52 +222,56 @@ it('runs all migrations on postgres', function () {
     }
 
     $database = 'sspanel_test_' . bin2hex(random_bytes(6));
-    $maintenance = new PDO(
-        'pgsql:host=127.0.0.1;port=5432;dbname=postgres',
-        'sspanel_test',
-        'sspanel_test'
-    );
+    try {
+        $maintenance = new PDO(
+            'pgsql:host=127.0.0.1;port=5432;dbname=postgres',
+            'sspanel_test',
+            'sspanel_test'
+        );
+    } catch (PDOException $e) {
+        $this->markTestSkipped('PostgreSQL test server is unavailable: ' . $e->getMessage());
+    }
     $maintenance->exec('CREATE DATABASE "' . $database . '"');
 
     try {
-    $_ENV['enable_db_rw_split'] = false;
-    $_ENV['db_driver'] = 'pgsql';
-    $_ENV['db_host'] = '127.0.0.1';
-    $_ENV['db_port'] = '5432';
+        $_ENV['enable_db_rw_split'] = false;
+        $_ENV['db_driver'] = 'pgsql';
+        $_ENV['db_host'] = '127.0.0.1';
+        $_ENV['db_port'] = '5432';
         $_ENV['db_database'] = $database;
-    $_ENV['db_username'] = 'sspanel_test';
-    $_ENV['db_password'] = 'sspanel_test';
-    $_ENV['db_prefix'] = '';
+        $_ENV['db_username'] = 'sspanel_test';
+        $_ENV['db_password'] = 'sspanel_test';
+        $_ENV['db_prefix'] = '';
 
-    DB::init();
+        DB::init();
 
-    foreach (glob(dirname(__DIR__, 3) . '/db/migrations/*.php') as $migrationFile) {
-        $migration = require $migrationFile;
-        $migration->up();
-    }
+        foreach (glob(dirname(__DIR__, 3) . '/db/migrations/*.php') as $migrationFile) {
+            $migration = require $migrationFile;
+            $migration->up();
+        }
 
-    expect(DB::tableExists('config'))->toBeTrue()
-        ->and(DB::tableExists('announcement'))->toBeTrue()
-        ->and(DB::tableExists('mfa_devices'))->toBeTrue();
+        expect(DB::tableExists('config'))->toBeTrue()
+            ->and(DB::tableExists('announcement'))->toBeTrue()
+            ->and(DB::tableExists('mfa_devices'))->toBeTrue();
 
-    $identity = DB::select(
-        "SELECT is_identity FROM information_schema.columns WHERE table_name = 'announcement' AND column_name = 'id'"
-    );
-    expect($identity)->not->toBe([])
-        ->and((string) $identity[0]->is_identity)->toBe('YES');
+        $identity = DB::select(
+            "SELECT is_identity FROM information_schema.columns WHERE table_name = 'announcement' AND column_name = 'id'"
+        );
+        expect($identity)->not->toBe([])
+            ->and((string) $identity[0]->is_identity)->toBe('YES');
 
-    $configIndexes = DB::select(
-        "SELECT indexname FROM pg_indexes WHERE schemaname = current_schema() AND tablename = 'config'"
-    );
-    expect($configIndexes)->not->toBe([]);
+        $configIndexes = DB::select(
+            "SELECT indexname FROM pg_indexes WHERE schemaname = current_schema() AND tablename = 'config'"
+        );
+        expect($configIndexes)->not->toBe([]);
 
-    $incrementalIndexes = DB::select(
-        "SELECT tablename, indexname FROM pg_indexes
+        $incrementalIndexes = DB::select(
+            "SELECT tablename, indexname FROM pg_indexes
          WHERE schemaname = current_schema()
            AND tablename IN ('announcement', 'docs')
            AND indexname LIKE '%_status'"
-    );
-    expect($incrementalIndexes)->toHaveCount(2);
+        );
+        expect($incrementalIndexes)->toHaveCount(2);
     } finally {
         $maintenance->exec('DROP DATABASE IF EXISTS "' . $database . '" WITH (FORCE)');
     }
