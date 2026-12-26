@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 use App\Services\DB;
 
+require '/app/app/predefine.php';
 require '/app/vendor/autoload.php';
 require '/app/config/.config.php';
 

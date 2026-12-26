@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require '/app/app/predefine.php';
+
 // Creates the site configuration files on first start and refuses to continue when
 // the settings every request depends on are unusable. Existing files are never touched.
 

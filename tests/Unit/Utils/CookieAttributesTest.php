@@ -6,9 +6,16 @@ beforeEach(function () {
     $this->cookieServer = null;
     $this->cookieServerPipes = [];
     $this->cookieServerPort = 0;
+    $this->originalCookieSecureEnv = getenv('SSPANEL_COOKIE_SECURE');
 });
 
 afterEach(function () {
+    if ($this->originalCookieSecureEnv === false) {
+        putenv('SSPANEL_COOKIE_SECURE');
+    } else {
+        putenv('SSPANEL_COOKIE_SECURE=' . $this->originalCookieSecureEnv);
+    }
+
     if (is_resource($this->cookieServer)) {
         proc_terminate($this->cookieServer);
         proc_close($this->cookieServer);
@@ -144,4 +151,17 @@ it('keeps the domain attribute when one is given', function () {
         ->and($header)->toContain('secure')
         ->and($header)->toContain('httponly')
         ->and($header)->toContain('path=/');
+});
+
+it('can omit Secure cookies for HTTP sites', function () {
+    putenv('SSPANEL_COOKIE_SECURE=false');
+    [$process, $pipes, $port] = cookieTestServer();
+    $this->cookieServer = $process;
+    $this->cookieServerPipes = $pipes;
+
+    $headers = cookieTestSetCookies($port);
+
+    foreach (['uid', 'email', 'key', 'ip', 'device', 'expire_in'] as $name) {
+        expect(strtolower(cookieTestHeader($headers, $name)))->not->toContain('; secure');
+    }
 });

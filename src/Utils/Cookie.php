@@ -9,16 +9,29 @@ use function is_string;
 use function preg_match;
 use function random_bytes;
 use function time;
+use function filter_var;
+use function parse_url;
+use const FILTER_VALIDATE_IP;
 
 final class Cookie
 {
+    private static function isSecure(): bool
+    {
+        $cookieSecure = getenv('SSPANEL_COOKIE_SECURE');
+        if ($cookieSecure !== false) {
+            return filter_var($cookieSecure, FILTER_VALIDATE_BOOLEAN);
+        }
+
+        return str_starts_with((string) ($_ENV['baseUrl'] ?? 'https://'), 'https://');
+    }
+
     public static function set(array $arg, int $time): void
     {
         foreach ($arg as $key => $value) {
             setcookie($key, $value, [
                 'expires' => $time,
                 'path' => '/',
-                'secure' => true,
+                'secure' => self::isSecure(),
                 'httponly' => true,
                 'samesite' => 'Lax',
             ]);
@@ -27,12 +40,19 @@ final class Cookie
 
     public static function setWithDomain(array $arg, int $time, string $domain): void
     {
+        $domain = (string) parse_url('//' . $domain, PHP_URL_HOST);
+
+        if ($domain === '' || $domain === 'localhost' || filter_var($domain, FILTER_VALIDATE_IP) !== false) {
+            self::set($arg, $time);
+            return;
+        }
+
         foreach ($arg as $key => $value) {
             setcookie($key, $value, [
                 'expires' => $time,
                 'path' => '/',
                 'domain' => $domain,
-                'secure' => true,
+                'secure' => self::isSecure(),
                 'httponly' => true,
                 'samesite' => 'Lax',
             ]);

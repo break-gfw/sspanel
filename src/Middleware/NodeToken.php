@@ -44,7 +44,7 @@ final class NodeToken implements MiddlewareInterface
 
         if (! $_ENV['webAPI'] ||
             $key !== $_ENV['muKey'] ||
-            'https://' . $request->getHeaderLine('Host') !== $_ENV['webAPIUrl']
+            $request->getUri()->getScheme() . '://' . $request->getHeaderLine('Host') !== $_ENV['webAPIUrl']
         ) {
             return AppFactory::determineResponseFactory()->createResponse(401)->withJson([
                 'ret' => 0,

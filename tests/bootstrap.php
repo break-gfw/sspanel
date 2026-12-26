@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-define('BASE_PATH', dirname(__DIR__));
+require_once dirname(__DIR__) . '/app/predefine.php';
 define('TESTING', true);
 
 require_once BASE_PATH . '/vendor/autoload.php';

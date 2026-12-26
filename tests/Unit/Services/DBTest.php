@@ -14,6 +14,7 @@ afterEach(function () {
 
 it('propagates connection failures', function () {
     $_ENV['enable_db_rw_split'] = false;
+    $_ENV['db_driver'] = 'mariadb';
     $_ENV['db_host'] = '127.0.0.1';
     $_ENV['db_socket'] = '';
     $_ENV['db_port'] = 1;
@@ -132,6 +133,15 @@ it('gets sqlite config', function () {
         'prefix' => '',
         'foreign_key_constraints' => true,
     ]);
+});
+
+it('resolves relative sqlite paths from the project root', function () {
+    $_ENV['enable_db_rw_split'] = false;
+    $_ENV['db_driver'] = 'sqlite';
+    $_ENV['db_database'] = 'storage/test.sqlite';
+    $_ENV['db_prefix'] = '';
+
+    expect(DB::getConfig()['database'])->toBe(BASE_PATH . '/storage/test.sqlite');
 });
 
 it('runs the initial migration on sqlite', function () {

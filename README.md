@@ -95,7 +95,7 @@ SSPanel-UIM is a PHP-based multi-purpose proxy service management system designe
 - 通用订阅接口，一键分发 json/clash/sip008/sing-box 格式订阅
 - Universal subscription interface, one-click json/clash/sip008/sing-box format subscription distribution
 
-### 支付系统 | Payment System  
+### 支付系统 | Payment System
 
 - 集成支付宝当面付、PayPal、Stripe、Cryptomus 等多种支付网关
 - Integrate Alipay F2F, PayPal, Stripe, Cryptomus and other payment gateways
@@ -139,7 +139,7 @@ SSPanel-UIM is a PHP-based multi-purpose proxy service management system designe
 - **存储 | Storage**: 10GB
 - **系统 | OS**: Debian 11+
 
-### 推荐配置 | Recommended Requirements  
+### 推荐配置 | Recommended Requirements
 
 - **CPU**: 2 核心或以上 | 2 Cores or more
 - **内存 | RAM**: 2GB 或以上 | 2GB or more
@@ -174,6 +174,7 @@ For complete installation and usage documentation, please visit:
 Welcome to submit Pull Requests or Issues! Please read [Contributing Guide](CONTRIBUTING.md) first.
 
 ### 开发规范 | Development Standards
+
 - 代码风格 | Code Style: PSR-12
 - 提交规范 | Commit Convention: 参考贡献指南 | See Contributing Guide
 - 分支策略 | Branch Strategy: 向 master 分支提交 | Submit to master branch

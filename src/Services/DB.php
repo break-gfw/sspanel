@@ -27,9 +27,14 @@ final class DB extends Manager
         $driver = self::normalizeDriver($_ENV['db_driver'] ?? 'mariadb');
 
         if ($driver === 'sqlite') {
+            $database = $_ENV['db_database'] ?? ':memory:';
+            if ($database !== ':memory:' && ! str_starts_with($database, '/')) {
+                $database = rtrim((string) (defined('BASE_PATH') ? BASE_PATH : getcwd()), '/') . '/' . ltrim($database, '/');
+            }
+
             $config = [
                 'driver' => 'sqlite',
-                'database' => $_ENV['db_database'] ?? ':memory:',
+                'database' => $database,
                 'prefix' => $_ENV['db_prefix'] ?? '',
                 'foreign_key_constraints' => true,
             ];

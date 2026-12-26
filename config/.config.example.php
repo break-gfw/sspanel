@@ -7,7 +7,7 @@ $_ENV['salt'] = '';            // bcrypt/argon2i/argon2id 会忽略此项
 
 $_ENV['debug'] = false;                  // debug模式开关，生产环境请保持为false
 $_ENV['appName'] = 'SSPanel-UIM';         // 站点名称
-$_ENV['baseUrl'] = 'https://example.com'; // 站点地址，以 http(s)://开头，不要以/结尾
+$_ENV['baseUrl'] = 'http://example.com'; // 站点地址，格式如 http(s)://example.com(:8080), 可以指定端口，不要以/结尾
 
 // WebAPI
 $_ENV['webAPI'] = true;                // 是否开启WebAPI功能
