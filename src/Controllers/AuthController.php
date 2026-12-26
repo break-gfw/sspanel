@@ -191,7 +191,7 @@ final class AuthController extends BaseController
                 return ResponseHelper::error($response, '无效的邮箱');
             }
 
-            if (! (new RateLimit())->checkRateLimit('email_request_ip', $request->getServerParam('REMOTE_ADDR')) ||
+            if (! (new RateLimit())->checkRateLimit('email_request_ip', (string) ($request->getServerParams()['REMOTE_ADDR'] ?? '')) ||
                 ! (new RateLimit())->checkRateLimit('email_request_address', $email)
             ) {
                 return ResponseHelper::error($response, '你的请求过于频繁，请稍后再试');

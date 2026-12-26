@@ -10,7 +10,8 @@
 vendor
 
 .vs/
-.vscode
+.vscode/*
+!.vscode/settings.json
 .editorconfig
 
 .stylelintrc.json

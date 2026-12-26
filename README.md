@@ -179,6 +179,22 @@ Welcome to submit Pull Requests or Issues! Please read [Contributing Guide](CONT
 - 提交规范 | Commit Convention: 参考贡献指南 | See Contributing Guide
 - 分支策略 | Branch Strategy: 向 master 分支提交 | Submit to master branch
 
+提交代码前，请使用项目根目录的 [`.php-cs-fixer.php`](./.php-cs-fixer.php) 格式化并检查 PHP 代码：
+
+Before submitting code, format and check PHP code with [`.php-cs-fixer.php`](./.php-cs-fixer.php) in the project root:
+
+PHP 文件格式化可通过项目提供的 PHP CS Fixer 命令执行；未配置依赖自动格式化的 VS Code 扩展。
+
+Run PHP CS Fixer directly to apply the project PSR-12 rules; no PHP formatter extension is assumed.
+
+```bash
+# 格式化全部用户代码 | Format all project-owned PHP code
+php vendor/bin/php-cs-fixer fix --using-cache=no
+
+# 检查格式，不修改文件 | Check formatting without modifying files
+php vendor/bin/php-cs-fixer fix --dry-run --using-cache=no
+```
+
 ## 安全 | Security
 
 如果您发现安全漏洞，请发送邮件至 anankke@pm.me，不要公开提交 Issue。

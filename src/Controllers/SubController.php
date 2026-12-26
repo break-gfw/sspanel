@@ -44,7 +44,7 @@ final class SubController extends BaseController
 
         if (
             $_ENV['enable_rate_limit'] &&
-            (! (new RateLimit())->checkRateLimit('sub_ip', $request->getServerParam('REMOTE_ADDR')) ||
+            (! (new RateLimit())->checkRateLimit('sub_ip', (string) ($request->getServerParams()['REMOTE_ADDR'] ?? '')) ||
                 ! (new RateLimit())->checkRateLimit('sub_token', $token))
         ) {
             return ResponseHelper::error($response, $err_msg);

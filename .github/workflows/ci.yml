@@ -2,7 +2,6 @@ name: CI Pipeline
 
 on:
   push:
-    branches: [ master ]
   pull_request:
     types: [ opened, reopened, synchronize ]
 
@@ -177,6 +176,9 @@ jobs:
     
     - name: Install Dependencies
       run: composer install --prefer-dist --no-progress --no-interaction
+
+    - name: Check PHP formatting
+      run: php vendor/bin/php-cs-fixer fix --dry-run --using-cache=no
     
     - name: Run PHP Insights
       run: |
