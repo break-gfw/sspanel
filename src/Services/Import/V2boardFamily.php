@@ -37,6 +37,7 @@ use function json_encode;
 use function max;
 use function min;
 use function nl2br;
+use function parse_url;
 use function preg_match;
 use function preg_replace;
 use function preg_split;
@@ -48,6 +49,8 @@ use function trim;
 use const ENT_HTML5;
 use const ENT_QUOTES;
 use const JSON_THROW_ON_ERROR;
+use const PHP_URL_HOST;
+use const PHP_URL_PORT;
 
 /**
  * What V2Board, its forks and Xboard have in common: tables that only ever added to those of V2Board.
@@ -501,7 +504,7 @@ abstract class V2boardFamily implements OldSite
             $warnings[] = '旧站等三天才发的返利还有 ' . count($unpaid) . ' 笔没到账，一共 ' . $sum . ' 元，已经直接发给邀请人';
         }
 
-        if ($this->logo() !== '' && self::origin($this->logo()) === self::origin((string) ($this->config['app_url'] ?? ''))) {
+        if ($this->logo() !== '' && self::authority($this->logo()) === self::authority((string) ($this->config['app_url'] ?? ''))) {
             $warnings[] = 'LOGO 的图片还在旧站上（' . $this->logo() . '），域名指到新站以后就打不开了。请把图片放进新站的 public/local/，再在后台「设置 → 站点」里改成新地址';
         }
 
@@ -783,11 +786,27 @@ abstract class V2boardFamily implements OldSite
     }
 
     /**
-     * As .config.php wants it, whose addresses all begin with https://.
+     * Keep the old site's scheme and port as .config.php addresses use them.
      */
     private static function origin(string $url): string
     {
-        return preg_match('~^\s*(?:https?://)?([^/\s]+)~i', $url, $match) === 1 ? 'https://' . strtolower($match[1]) : '';
+        if (preg_match('~^\s*(https?)://([^/?#\s]+)~i', $url, $match) === 1) {
+            return strtolower($match[1]) . '://' . strtolower($match[2]);
+        }
+
+        return preg_match('~^\s*([^/?#\s]+)~', $url, $match) === 1 ? 'https://' . strtolower($match[1]) : '';
+    }
+
+    private static function authority(string $url): string
+    {
+        $host = parse_url($url, PHP_URL_HOST);
+        if (! is_string($host) || $host === '') {
+            return '';
+        }
+
+        $port = parse_url($url, PHP_URL_PORT);
+
+        return strtolower($host) . ($port === null ? '' : ':' . $port);
     }
 
     /**

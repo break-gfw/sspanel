@@ -27,7 +27,7 @@ docker compose exec web php xcat Tool createAdmin admin@example.com 'your-passwo
 
 | 变量 Variable | 默认 Default | 说明 Description |
 |---|---|---|
-| `SSPANEL_BASE_URL` | 必填 required | `https://` 开头、不以 `/` 结尾 / Starts with `https://`, no trailing slash |
+| `SSPANEL_BASE_URL` | 必填 required | `http://` 或 `https://` 开头，可带端口、不以 `/` 结尾 / Starts with `http://` or `https://`, may include a port, no trailing slash |
 | `SSPANEL_DB_PASSWORD` | 必填 required | 用 SQLite 也要留着这一行 / Keep the line with SQLite too |
 | `SSPANEL_VERSION` | `latest` | 镜像版本 / Image tag |
 | `SSPANEL_IMAGE` | `ghcr.io/anankke/sspanel-uim` | 可换成镜像站 / May be a mirror |

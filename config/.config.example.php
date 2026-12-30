@@ -9,7 +9,7 @@ $_ENV['salt'] = '';            // bcrypt/argon2i/argon2id 会忽略此项
 
 $_ENV['debug'] = false;                   // debug模式开关，生产环境请保持为false
 $_ENV['timeZone'] = 'Asia/Shanghai';      // 需使用 PHP 兼容的时区格式
-$_ENV['baseUrl'] = 'https://example.com'; // 站点地址，必须以https://开头，不要以/结尾
+$_ENV['baseUrl'] = 'https://example.com'; // 站点地址，以 http:// 或 https:// 开头，可带端口，不要以 / 结尾
 $_ENV['subUrl'] = $_ENV['baseUrl'];       // 订阅地址，如需和站点地址相同，请不要修改
 $_ENV['callbackUrl'] = $_ENV['baseUrl'];  // 第三方打进来用的地址：支付网关通知付款结果、Telegram 机器人；它们访问不到站点地址时才需要改
 $_ENV['mailUrl'] = $_ENV['baseUrl'];      // 发给用户的邮件和通知里的链接用的地址，用户打不开站点地址时才需要改

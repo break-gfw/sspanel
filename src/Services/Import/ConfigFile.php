@@ -65,7 +65,7 @@ final readonly class ConfigFile
         }
 
         if (! isset($addresses['webAPIUrl'])) {
-            $notes[] = '旧站没有写站点网址，新站 .config.php 里的 webAPIUrl 要填成节点后端现在连的地址，subUrl 填用户的订阅域名，都以 https:// 开头';
+            $notes[] = '旧站没有写站点网址，新站 .config.php 里的 webAPIUrl 要填成节点后端现在连的地址，subUrl 填用户的订阅域名，都以 http:// 或 https:// 开头，可带端口';
         }
 
         return $settings === [] ? $notes : [...$notes, $this->write($settings)];

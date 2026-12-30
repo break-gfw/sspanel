@@ -1,6 +1,6 @@
 <div id="https-notice" class="alert alert-warning" role="alert" hidden>
     <div>
-        <p>这个页面是用 http:// 打开的，浏览器不会保存登录状态，登录或注册以后会退回登录页。请改用 https:// 开头的地址。</p>
-        <p class="mb-0">站长请给域名配好 HTTPS 证书，再用 https:// 加域名访问；现在用 IP 地址访问的，先把域名解析到这台服务器。</p>
+        <p>这个页面是用普通 HTTP 打开的，浏览器可能不会保存登录状态。建议通过 HTTPS 访问；也可以使用 http://域名:端口 形式访问。</p>
+        <p class="mb-0">站长可自行选择是否配置 HTTPS；使用 IP 地址时，也要确保站点地址中的协议、域名和端口与实际访问地址一致。</p>
     </div>
 </div>

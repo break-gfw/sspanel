@@ -148,7 +148,7 @@ SSPanel-UIM is a PHP-based multi-purpose proxy service management system designe
 
 ### 软件环境 | Software Requirements
 
-- **Web 服务器 | Web Server**: Nginx (HTTPS 必须 | HTTPS Required)
+- **Web 服务器 | Web Server**: Nginx / Caddy（支持 HTTP 或 HTTPS，可带端口 | HTTP or HTTPS, with an optional port）
 - **PHP**: 8.4+ (强烈推荐 OPcache + JIT | OPcache + JIT highly recommended)
 - **数据库 | Database**: MariaDB 10.11+ / MySQL 8.4+ / PostgreSQL 15+ / SQLite 3.35+ / SQL Server 2019+
 - **缓存 | Cache**: Redis 7.0+

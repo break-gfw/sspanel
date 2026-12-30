@@ -64,8 +64,17 @@ foreach (['key' => 'SSPANEL_KEY', 'muKey' => 'SSPANEL_MU_KEY'] as $setting => $v
 
 $baseUrl = $_ENV['baseUrl'];
 
-if (! str_starts_with($baseUrl, 'https://') || str_ends_with($baseUrl, '/') || $baseUrl === 'https://example.com') {
-    $errors[] = "baseUrl must be the site's https:// address without a trailing slash (SSPANEL_BASE_URL), got '{$baseUrl}'";
+$parts = parse_url($baseUrl);
+$validBaseUrl = is_array($parts)
+    && isset($parts['scheme'], $parts['host'])
+    && in_array(strtolower($parts['scheme']), ['http', 'https'], true)
+    && ! isset($parts['user'], $parts['pass'], $parts['query'], $parts['fragment'])
+    && (! isset($parts['path']) || $parts['path'] === '')
+    && ! str_ends_with($baseUrl, '/')
+    && filter_var($baseUrl, FILTER_VALIDATE_URL) !== false;
+
+if (! $validBaseUrl || in_array($baseUrl, ['http://example.com', 'https://example.com'], true)) {
+    $errors[] = "baseUrl must be the site's http:// or https:// address, may include a port, and must have no trailing slash (SSPANEL_BASE_URL), got '{$baseUrl}'";
 }
 
 if ($errors !== []) {

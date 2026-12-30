@@ -330,7 +330,7 @@ it('knows where back ends and clients go', function (array $config, array $addre
     expect(oldSite($this->old, $config)->addresses())->toBe($addresses);
 })->with([
     [[], []],
-    [['app_url' => 'http://Panel.example.com:8443/'], ['webAPIUrl' => 'https://panel.example.com:8443', 'subUrl' => 'https://panel.example.com:8443']],
+    [['app_url' => 'http://Panel.example.com:8443/'], ['webAPIUrl' => 'http://panel.example.com:8443', 'subUrl' => 'http://panel.example.com:8443']],
     [['app_url' => 'https://a.example.com', 'subscribe_url' => 'https://s1.example.com,https://s2.example.com'],
         ['webAPIUrl' => 'https://a.example.com', 'subUrl' => 'https://s1.example.com']],
 ]);
