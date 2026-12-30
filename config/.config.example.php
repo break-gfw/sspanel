@@ -24,11 +24,11 @@ $_ENV['muKey'] = 'ChangeMe';           // WebAPI密钥，用于节点服务端�
 // db_host 例: localhost（可解析的主机名）, 127.0.0.1（IP 地址）
 // db_socket 例：/var/run/mysqld/mysqld.sock（需使用绝对地址）
 // db_driver 可选 mariadb、mysql、pgsql（PostgreSQL）、sqlite、sqlsrv（SQL Server）
-// 用 sqlite 时只填 db_database，写数据库文件的绝对路径，文件由 php xcat Migration new 建；它所在的目录要先建好，网站用户和跑定时任务的用户都要能写
+// 用 sqlite 时只填 db_database，可写绝对路径，也可写相对于项目根目录的相对路径；文件由 php xcat Migration new 建，目录要先建好，网站用户和跑定时任务的用户都要能写
 $_ENV['db_driver'] = 'mariadb';
 $_ENV['db_host'] = '';
 $_ENV['db_socket'] = '';
-$_ENV['db_database'] = 'sspanel'; // 数据库名
+$_ENV['db_database'] = 'sspanel'; // 数据库名；sqlite 下可填绝对或相对文件路径
 $_ENV['db_username'] = 'root';    // 数据库用户名
 $_ENV['db_password'] = 'sspanel'; // 用户密码
 $_ENV['db_port'] = '3306';        // 端口
