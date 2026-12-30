@@ -113,6 +113,8 @@ beforeEach(function () {
     // Without the local/ that a site may have in its copy of the panel.
     $this->root = sys_get_temp_dir() . '/' . MIGRATION_LAB . '_' . bin2hex(random_bytes(6));
     mkdir($this->root . '/local/migrations', recursive: true);
+    mkdir($this->root . '/app');
+    symlink(BASE_PATH . '/app/predefine.php', $this->root . '/app/predefine.php');
 
     foreach (['config', 'db', 'vendor'] as $name) {
         symlink(BASE_PATH . '/' . $name, $this->root . '/' . $name);

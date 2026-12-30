@@ -1,6 +1,8 @@
 # For the modules written after 26.3, every new one is added here.
 parameters:
     level: 8
+    bootstrapFiles:
+        - app/predefine.php
     scanFiles:
         - app/predefine.php
     rememberPossiblyImpureFunctionValues: false

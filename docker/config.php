@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../app/predefine.php';
+
 // Settings the Docker image derives from the container environment. The site's
 // /data/sspanel/.config.php requires this file, so defaults follow image upgrades.
 

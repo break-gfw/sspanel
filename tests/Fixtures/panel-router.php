@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../bootstrap.php';
 require_once __DIR__ . '/../../app/predefine.php';
+require_once __DIR__ . '/../bootstrap.php';
 
 ini_set('display_errors', '0');
 $_ENV['baseUrl'] = 'https://test.example.com';

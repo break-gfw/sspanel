@@ -24,8 +24,8 @@ namespace {
     use App\Services\Health;
     use App\Services\IM;
 
-    require __DIR__ . '/../bootstrap.php';
     require __DIR__ . '/../../app/predefine.php';
+    require __DIR__ . '/../bootstrap.php';
 
     DB::init();
     DB::connection()->beginTransaction();

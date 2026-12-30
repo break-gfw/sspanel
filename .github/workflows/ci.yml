@@ -114,6 +114,7 @@ jobs:
       run: |
         # Copy and configure test settings
         cp config/.config.example.php config/.config.php
+        cp config/appprofile.example.php config/appprofile.php
         
         # Database configuration
         sed -i "s|^\$_ENV\['db_host'\] = .*|\$_ENV['db_host'] = '127.0.0.1';|" config/.config.php
@@ -223,6 +224,7 @@ jobs:
     - name: Setup test environment
       run: |
         cp config/.config.example.php config/.config.php
+        cp config/appprofile.example.php config/appprofile.php
         cat >> config/.config.php <<EOF
         \$_ENV['db_driver'] = '${{ matrix.driver }}';
         \$_ENV['db_host'] = '127.0.0.1';

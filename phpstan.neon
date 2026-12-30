@@ -2,6 +2,8 @@ includes:
     - vendor/spaze/phpstan-disallowed-calls/extension.neon
 
 parameters:
+    bootstrapFiles:
+        - app/predefine.php
     customRulesetUsed: true
     paths:
         - app

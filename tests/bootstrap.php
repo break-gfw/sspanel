@@ -5,6 +5,7 @@ declare(strict_types=1);
 defined('BASE_PATH') || define('BASE_PATH', dirname(__DIR__));
 define('TESTING', true);
 
+require_once BASE_PATH . '/app/predefine.php';
 require_once BASE_PATH . '/vendor/autoload.php';
 if (file_exists(BASE_PATH . '/config/.config.test.php')) {
     require_once BASE_PATH . '/config/.config.test.php';
