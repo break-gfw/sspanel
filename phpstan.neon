@@ -31,6 +31,12 @@ parameters:
         -
             identifier: sspanel.rawSql
             path: src/Services/TableLocks.php
+        -
+            identifier: sspanel.rawSql
+            path: src/Services/DB.php
+        -
+            identifier: sspanel.rawSql
+            path: tests/Fixtures/LabDatabase.php
     disallowedMethodCalls:
         -
             method:

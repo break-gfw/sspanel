@@ -1,9 +1,9 @@
 <?php
 
-// 这里只放连接数据库之前就要用的设置、密钥和地址，其余的在后台「设置」里
+// 其余设置在后台「设置」里
 
 //基本设置---------------------------------------------------------------------------------------------------------------
-$_ENV['key'] = 'ChangeMe';     // Cookie加密密钥，留着 ChangeMe，php xcat Migration new 会换成随机字符串
+$_ENV['key'] = 'ChangeMe';     // Cookie加密密钥，php xcat Migration new 会把 ChangeMe 换成随机字符串
 $_ENV['pwdMethod'] = 'bcrypt'; // 密码加密 可选 bcrypt, argon2i, argon2id
 $_ENV['salt'] = '';            // bcrypt/argon2i/argon2id 会忽略此项
 
@@ -17,7 +17,7 @@ $_ENV['inviteUrl'] = '';                  // 邀请链接前半截，例如 http
 
 // WebAPI
 $_ENV['webAPIUrl'] = $_ENV['baseUrl']; // WebAPI地址，如需和站点地址相同，请不要修改
-$_ENV['muKey'] = 'ChangeMe';           // WebAPI密钥，用于节点服务端与面板通信，留着 ChangeMe，php xcat Migration new 会换成随机字符串
+$_ENV['muKey'] = 'ChangeMe';           // 节点通信密钥，php xcat Migration new 会把 ChangeMe 换成随机字符串
 
 //数据库设置--------------------------------------------------------------------------------------------------------------
 // db_host|db_socket 二选一，若设置 db_socket 则 db_host 会被忽略，不用请留空
@@ -44,7 +44,7 @@ $_ENV['db_prefix'] = '';
 //Redis设置--------------------------------------------------------------------------------------------------------------
 $_ENV['redis_host'] = '127.0.0.1';    // Redis地址，使用unix domain socket时填写文件路径
 $_ENV['redis_port'] = 6379;           // Redis端口，使用unix domain socket时填写-1
-$_ENV['redis_db'] = 0;                // Redis数据库编号，留空则使用默认的0
+$_ENV['redis_db'] = 0;                // Redis数据库编号，整数，默认0
 $_ENV['redis_connect_timeout'] = 2.0; // Redis连接超时时间，单位秒
 $_ENV['redis_read_timeout'] = 8.0;    // Redis读取超时时间，单位秒
 $_ENV['redis_username'] = '';         // Redis用户名，留空则不使用用户名连接
