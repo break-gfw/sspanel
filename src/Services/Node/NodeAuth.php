@@ -9,6 +9,7 @@ use App\Models\Node;
 use App\Services\DB;
 use App\Services\Extension;
 use App\Services\RateLimit;
+use App\Utils\Tools;
 use Psr\Http\Message\ServerRequestInterface;
 use SensitiveParameter;
 use Throwable;
@@ -118,7 +119,7 @@ final readonly class NodeAuth
     private static function checkSite(ServerRequestInterface $request, #[SensitiveParameter] mixed $key): void
     {
         if (! is_string($key) || $key === '' || ! Config::obtain('webAPI') ||
-            'https://' . $request->getHeaderLine('Host') !== $_ENV['webAPIUrl']
+            ! Tools::addressMatchesHost($_ENV['webAPIUrl'], $request->getHeaderLine('Host'))
         ) {
             throw new NodeRefused('Invalid request.');
         }

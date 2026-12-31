@@ -134,6 +134,20 @@ it('tells Clash how often to update', function () {
     expect($this->get('/sub/' . $this->token . '/clash')->getHeaderLine('Profile-Update-Interval'))->toBe('2');
 });
 
+it('answers an HTTP subscription address with a port', function () {
+    $_ENV['subUrl'] = 'http://127.0.0.1:8080';
+
+    expect($this->get('/sub/' . $this->token . '/clash', ['Host' => '127.0.0.1:8080'])->getStatusCode())
+        ->toBe(200);
+
+    expect($this->get('/sub/' . $this->token . '/clash', ['Host' => '127.0.0.1:18080'])->getStatusCode())
+        ->toBe(200);
+
+    $wrong = $this->get('/sub/' . $this->token . '/clash', ['Host' => 'other.example.com:18080']);
+    expect(json_decode((string) $wrong->getBody(), true))
+        ->toBe(['ret' => 0, 'msg' => '订阅链接无效']);
+});
+
 it('refuses an unknown format, an unknown token, another host and a banned user', function () {
     $refused = function (string $path, array $headers = []): bool {
         $response = $this->get($path, $headers);

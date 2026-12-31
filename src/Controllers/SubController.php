@@ -6,6 +6,7 @@ namespace App\Controllers;
 
 use App\Models\Config;
 use App\Services\Subscribe;
+use App\Utils\Tools;
 use GuzzleHttp\Exception\GuzzleException;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -22,7 +23,7 @@ final class SubController extends BaseController
      */
     public function index($request, $response, $args): ResponseInterface
     {
-        if (! Config::obtain('Subscribe') || 'https://' . $request->getHeaderLine('Host') !== $_ENV['subUrl']) {
+        if (! Config::obtain('Subscribe') || ! Tools::addressMatchesHost($_ENV['subUrl'], $request->getHeaderLine('Host'))) {
             return Subscribe::refuse($response);
         }
 

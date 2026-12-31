@@ -399,4 +399,23 @@ final class Tools
     {
         return parse_url($_ENV['baseUrl'], PHP_URL_HOST);
     }
+
+    public static function addressMatchesHost(string $address, string $host): bool
+    {
+        $address = parse_url($address);
+        $incoming = parse_url('//' . trim($host));
+
+        if (
+            ! is_array($address)
+            || ! isset($address['scheme'], $address['host'])
+            || ! is_array($incoming)
+            || ! isset($incoming['host'])
+        ) {
+            return false;
+        }
+
+        $addressHost = strtolower((string) $address['host']);
+        $incomingHost = strtolower((string) $incoming['host']);
+        return $addressHost === $incomingHost;
+    }
 }
