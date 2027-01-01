@@ -51,6 +51,7 @@ parameters:
         - src/Services/LegacyConfigFile.php
         - src/Services/LegacyDatabase.php
         - src/Services/LegacyUpgrade.php
+        - src/Services/MFA
         - src/Services/Maintenance.php
         - src/Services/Migrations.php
         - src/Services/Node/NodeConfig.php
@@ -76,6 +77,7 @@ parameters:
         - src/Services/Release.php
         - src/Services/Schedule
         - src/Services/SqlServerBackup.php
+        - src/Services/SqlServerConnection.php
         - src/Services/SqlServerStatement.php
         - src/Services/Subscribe/AnyTls.php
         - src/Services/Subscribe/Client.php

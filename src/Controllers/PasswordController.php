@@ -44,13 +44,13 @@ final class PasswordController extends BaseController
             }
         }
 
-        $email = strtolower(trim($this->antiXss->xss_clean(self::input($request, 'email'))));
+        $email = strtolower(trim(self::input($request, 'email')));
 
         if ($email === '') {
             return ResponseHelper::error($response, '未填写邮箱');
         }
 
-        if (! (new RateLimit())->checkRateLimit('email_request_ip', $request->getServerParam('REMOTE_ADDR')) ||
+        if (! (new RateLimit())->checkRateLimit('email_request_ip', RateLimit::source($request->getServerParam('REMOTE_ADDR'))) ||
             ! (new RateLimit())->checkRateLimit('email_request_address', $email)
         ) {
             return ResponseHelper::error($response, '你的请求过于频繁，请稍后再试');

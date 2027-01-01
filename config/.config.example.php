@@ -8,12 +8,12 @@ $_ENV['pwdMethod'] = 'bcrypt'; // 密码加密 可选 bcrypt, argon2i, argon2id
 $_ENV['salt'] = '';            // bcrypt/argon2i/argon2id 会忽略此项
 
 $_ENV['debug'] = false;                   // debug模式开关，生产环境请保持为false
-$_ENV['timeZone'] = 'Asia/Shanghai';      // 需使用 PHP 兼容的时区格式
-$_ENV['baseUrl'] = 'https://example.com'; // 站点地址，以 http:// 或 https:// 开头，可带端口，不要以 / 结尾
-$_ENV['subUrl'] = $_ENV['baseUrl'];       // 订阅地址，如需和站点地址相同，请不要修改
-$_ENV['callbackUrl'] = $_ENV['baseUrl'];  // 第三方打进来用的地址：支付网关通知付款结果、Telegram 机器人；它们访问不到站点地址时才需要改
-$_ENV['mailUrl'] = $_ENV['baseUrl'];      // 发给用户的邮件和通知里的链接用的地址，用户打不开站点地址时才需要改
-$_ENV['inviteUrl'] = '';                  // 邀请链接前半截，例如 https://go.example.com/invite/，要自己转到 /auth/register?code=邀请码；留空用站点的注册页
+$_ENV['timeZone'] = 'Asia/Shanghai';      // PHP 支持的时区名
+$_ENV['baseUrl'] = 'https://example.com'; // 站点地址，以 http:// 或 https:// 开头，可带端口，不要以 / 结尾；换域名以后跑一次 php xcat Tool forgetPasskeys 旧域名
+$_ENV['subUrl'] = $_ENV['baseUrl'];       // 订阅地址，默认同站点地址
+$_ENV['callbackUrl'] = $_ENV['baseUrl'];  // 支付网关和 Telegram 回调的地址，它们访问不到站点地址时才改
+$_ENV['mailUrl'] = $_ENV['baseUrl'];      // 邮件和通知里链接的地址，用户打不开站点地址时才改
+$_ENV['inviteUrl'] = '';                  // 邀请链接前半截，如 https://go.example.com/invite/，要自己转到 /auth/register?code=邀请码；留空用 mailUrl 的注册页
 
 // WebAPI
 $_ENV['webAPIUrl'] = $_ENV['baseUrl']; // WebAPI地址，如需和站点地址相同，请不要修改
